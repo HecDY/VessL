@@ -247,7 +247,7 @@ Projeto pessoal, em construção, um passo de cada vez.
 - [ ] Cache do catálogo para coleções com centenas de músicas
 - [ ] Busca e filtro na estante
 - [x] Animação do disco saindo da capa até o prato
-- [ ] Atalhos de teclado
+- [x] Atalhos de teclado
 - [ ] Arrastar a agulha para buscar um ponto da faixa
 
 ## Filosofia
