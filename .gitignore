@@ -1,0 +1,12 @@
+# biblioteca pessoal, nunca sobe pro repo
+musicas/*
+!musicas/.gitkeep
+
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.opus
+*.m4a
+*.aac
+*.wma
