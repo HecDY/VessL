@@ -10,3 +10,16 @@ musicas/*
 *.m4a
 *.aac
 *.wma
+
+# gerado a partir da biblioteca pessoal
+capas/*
+!capas/.gitkeep
+dados/catalogo.json
+
+# sons da interface podem subir, musica nao
+!assets/sons/*.mp3
+!assets/sons/*.ogg
+!assets/sons/*.wav
+
+__pycache__/
+*.pyc
