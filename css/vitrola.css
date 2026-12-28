@@ -417,3 +417,29 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
+
+
+.braco {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+.braco:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 7px rgba(224, 122, 46, 0.8));
+}
+
+.braco.arrastando {
+  cursor: grabbing;
+  transition: none;
+}
+
+.braco.arrastando .braco-cabecote {
+  transform: translateY(-68%) rotate(-18deg) scale(1.07);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.6);
+}
+
+.braco:hover .braco-cabecote {
+  filter: brightness(1.25);
+}

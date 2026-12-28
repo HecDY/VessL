@@ -223,6 +223,14 @@
     }
   }
 
+  function buscar(segundos) {
+    if (!audio || !audio.src) {
+      return;
+    }
+    const limite = Number.isFinite(audio.duration) ? audio.duration : segundos;
+    audio.currentTime = Math.min(Math.max(segundos || 0, 0), Math.max(0, limite - 0.05));
+  }
+
   function definirTaxa(taxa) {
     if (!audio) {
       return;
@@ -266,6 +274,7 @@
     tocar,
     pausar,
     reiniciar,
+    buscar,
     definirTaxa,
     tempoAtual,
     duracao,
