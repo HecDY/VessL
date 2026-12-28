@@ -12,6 +12,7 @@ import unicodedata
 
 RAIZ = Path(__file__).resolve().parents[1]
 ACERVO = RAIZ / "acervo"
+CAPAS = RAIZ / "capas"
 SAIDA = RAIZ / "dados" / "catalogo.json"
 
 EXTENSOES = {".mp3", ".wav", ".ogg", ".oga", ".flac", ".m4a", ".aac", ".opus"}
@@ -79,12 +80,71 @@ def metadados(arquivo):
         "duracao": duracao,
     }
 
+def tem_capa_embutida(arquivo):
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        return False
+
+    comando = [
+        ffprobe,
+        "-v", "error",
+        "-select_streams", "v:0",
+        "-show_entries", "stream=codec_type",
+        "-of", "csv=p=0",
+        str(arquivo),
+    ]
+
+    try:
+        resultado = subprocess.run(
+            comando, capture_output=True, text=True, timeout=10, check=True
+        )
+    except Exception:
+        return False
+
+    return "video" in resultado.stdout
+
+def extrair_capa(arquivo, disco_id):
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg or not tem_capa_embutida(arquivo):
+        return None
+
+    CAPAS.mkdir(parents=True, exist_ok=True)
+    destino = CAPAS / f"{disco_id}.jpg"
+    relativo = destino.relative_to(RAIZ).as_posix()
+
+    if destino.exists() and destino.stat().st_mtime >= arquivo.stat().st_mtime:
+        return quote(relativo)
+
+    comando = [
+        ffmpeg,
+        "-y",
+        "-v", "error",
+        "-i", str(arquivo),
+        "-an",
+        "-frames:v", "1",
+        "-q:v", "3",
+        str(destino),
+    ]
+
+    try:
+        subprocess.run(comando, capture_output=True, text=True, timeout=20, check=True)
+    except Exception:
+        if destino.exists():
+            destino.unlink()
+        return None
+
+    if destino.exists() and destino.stat().st_size > 0:
+        return quote(relativo)
+
+    return None
+
 def cores_para(chave):
     indice = int(hashlib.sha1(chave.encode("utf-8")).hexdigest()[:8], 16) % len(CORES)
     return CORES[indice]
 
 def main():
     ACERVO.mkdir(parents=True, exist_ok=True)
+    CAPAS.mkdir(parents=True, exist_ok=True)
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
 
     arquivos = sorted(
@@ -113,6 +173,7 @@ def main():
         ids_usados.add(disco_id)
 
         cor, cor2 = cores_para(relativo)
+        capa = extrair_capa(arquivo, disco_id)
 
         discos.append(
             {
@@ -121,7 +182,7 @@ def main():
                 "artista": meta.get("artista") or artista_nome,
                 "album": meta.get("album") or "",
                 "arquivo": quote(relativo),
-                "capa": None,
+                "capa": capa,
                 "duracao": meta.get("duracao"),
                 "cor": cor,
                 "cor2": cor2,
@@ -134,7 +195,8 @@ def main():
 
     print(f"{len(discos)} disco(s) no acervo, catálogo gerado em dados/catalogo.json")
     for disco in discos:
-        print(f"- {disco['titulo']}: {disco['artista']}")
+        marca = " (capa real)" if disco["capa"] else ""
+        print(f"- {disco['titulo']}: {disco['artista']}{marca}")
 
 if __name__ == "__main__":
     main()
