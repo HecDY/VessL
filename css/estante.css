@@ -1,0 +1,231 @@
+/* a estante de discos */
+.estante-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.contador-discos {
+  color: var(--sepia);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* o móvel de madeira */
+.prateleira {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 28px 22px;
+  align-content: start;
+  min-height: 460px;
+  padding: 28px 24px 34px;
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(224, 122, 46, 0.08), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(237, 230, 214, 0.018) 0 2px, transparent 2px 8px),
+    linear-gradient(165deg, var(--nogueira-clara), var(--nogueira) 48%, var(--nogueira-escura));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-grande);
+  box-shadow:
+    var(--sombra-movel),
+    inset 0 1px 0 rgba(237, 230, 214, 0.06),
+    inset 0 -22px 34px rgba(0, 0, 0, 0.3);
+}
+
+/* a tábua da prateleira, embaixo */
+.prateleira::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  left: 16px;
+  height: 10px;
+  background: linear-gradient(180deg, #3A2D20, #17110D);
+  border-top: 1px solid var(--linha);
+  border-radius: 999px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.prateleira:has(.estante-vazia) {
+  align-content: center;
+}
+
+.estante-vazia {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 300px;
+  padding: 38px 26px;
+  color: var(--sepia);
+  font-family: var(--fonte-display);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-align: center;
+  background: rgba(20, 18, 16, 0.3);
+  border: 1px dashed var(--linha-forte);
+  border-radius: var(--raio-medio);
+}
+
+.estante-vazia::before {
+  content: "◎";
+  display: block;
+  margin-bottom: 12px;
+  color: var(--dourado);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* cada LP na prateleira */
+.lp {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  isolation: isolate;
+}
+
+.lp-vinil {
+  position: absolute;
+  top: 2.5%;
+  left: 4%;
+  z-index: 1;
+  width: 95%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, var(--papel) 0 2.2%, var(--dourado) 2.6% 17%, transparent 17.5%),
+    repeating-radial-gradient(circle, #171412 0 2px, var(--preto-vinil) 2px 4px);
+  border: 1px solid rgba(237, 230, 214, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  transform: translateX(0) rotate(0deg);
+  transition: transform var(--transicao);
+}
+
+.lp-capa {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: linear-gradient(145deg, var(--nogueira-clara), var(--nogueira-escura));
+  border: 1px solid rgba(237, 230, 214, 0.14);
+  border-radius: 4px;
+  box-shadow: var(--sombra-capa);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.lp-info {
+  display: block;
+  margin-top: 12px;
+  padding: 0 2px;
+}
+
+.lp-titulo {
+  display: block;
+  overflow: hidden;
+  color: var(--papel);
+  font-family: var(--fonte-display);
+  font-size: 1rem;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-artista {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--sepia);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* o ritual: passar o cursor e o vinil espiar pra fora */
+@media (hover: hover) {
+  .lp:hover {
+    z-index: 3;
+  }
+
+  .lp:hover .lp-vinil {
+    transform: translateX(18%) rotate(24deg);
+  }
+
+  .lp:hover .lp-capa {
+    transform: translate(-3px, -3px) rotate(-0.5deg);
+    box-shadow: 0 20px 36px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.lp:focus-visible {
+  outline: none;
+}
+
+.lp:focus-visible .lp-vinil {
+  transform: translateX(18%) rotate(24deg);
+}
+
+.lp:focus-visible .lp-capa {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+.lp:active .lp-capa {
+  transform: scale(0.99);
+}
+
+/* disco escolhido e disco tocando, o JS liga essas classes depois */
+.lp.selecionado .lp-vinil {
+  transform: translateX(22%) rotate(24deg);
+}
+
+.lp.selecionado .lp-capa {
+  box-shadow:
+    0 0 0 1px var(--carvao),
+    0 0 0 3px var(--dourado),
+    var(--sombra-capa);
+}
+
+.lp.tocando .lp-vinil {
+  animation: girar-lp 1.8s linear infinite;
+}
+
+@keyframes girar-lp {
+  from {
+    transform: translateX(22%) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(22%) rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .prateleira {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 24px 16px;
+    min-height: 360px;
+    padding: 22px 18px 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp.tocando .lp-vinil {
+    animation: none;
+    transform: translateX(12%);
+  }
+}
