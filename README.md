@@ -247,7 +247,7 @@ Projeto pessoal, em construção, um passo de cada vez.
 - [ ] Busca e filtro na estante
 - [x] Animação do disco saindo da capa até o prato
 - [x] Atalhos de teclado
-- [ ] Arrastar a agulha para buscar um ponto da faixa
+- [x] Arrastar a agulha para buscar um ponto da faixa
 
 ## Filosofia
 
