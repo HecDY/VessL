@@ -31,7 +31,7 @@
   }
 
   function montar() {
-    VessL.estante.montar(discos, (disco, indice, elemento) => escolher(indice, true, elemento));
+    VessL.estante.montar(discos, (disco, indice, elemento) => escolher(indice, false, elemento));
     atualizarContador();
     botaoAnterior.disabled = !discos.length;
     botaoProxima.disabled = !discos.length;
@@ -224,7 +224,7 @@
 
     discos = [...novos, ...discos];
     montar();
-    escolher(0, true);
+    escolher(0, false);
   }
 
   ["dragenter", "dragover"].forEach((evento) => {
@@ -267,7 +267,7 @@
         VessL.estante.marcarTocando(disco.id, tocando);
       }
     },
-    aoPedirPlaySemDisco: () => escolher(0, true),
+    aoPedirPlaySemDisco: () => escolher(0, false),
   });
 
   async function iniciar() {
@@ -371,7 +371,7 @@
       const indice = Number(tecla) - 1;
       if (discos[indice]) {
         evento.preventDefault();
-        escolher(indice, true, document.querySelectorAll(".lp")[indice]);
+        escolher(indice, false, document.querySelectorAll(".lp")[indice]);
       }
       return;
     }
