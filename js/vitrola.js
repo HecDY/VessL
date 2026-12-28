@@ -6,7 +6,7 @@
   const seloTitulo = document.querySelector("#selo-titulo");
   const seloArtista = document.querySelector("#selo-artista");
   const braco = document.querySelector("#braco");
-  const luz = document.querySelector("#luz");
+  const luz = document.querySelector("#luz-status");
   const faixaTitulo = document.querySelector("#faixa-titulo");
   const faixaArtista = document.querySelector("#faixa-artista");
   const tempoAtualEl = document.querySelector("#tempo-atual");
