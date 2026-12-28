@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VessL, vitrola no navegador para sua biblioteca local, sem nuvem, sem assinatura e sem algoritmo.">
+  <meta name="theme-color" content="#141210">
+  <title>VessL</title>
+
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estante.css">
+  <link rel="stylesheet" href="css/vitrola.css">
+  <link rel="stylesheet" href="css/controles.css">
+</head>
+<body>
+  <div class="moldura" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="sala">
+    <header class="topo">
+      <div>
+        <h1 class="assinatura">VessL</h1>
+        <p class="lema">vitrola local</p>
+      </div>
+      <div class="luz-status" id="luz-status" aria-hidden="true"></div>
+    </header>
+
+    <main class="palco">
+      <section class="estante" aria-labelledby="titulo-estante">
+        <header class="estante-topo">
+          <h2 id="titulo-estante">Estante</h2>
+          <p class="contador-discos" id="contador-discos">nenhum disco ainda</p>
+        </header>
+
+        <div class="prateleira" id="prateleira">
+          <p class="estante-vazia" id="estante-vazia">
+            jogue seus áudios em musicas/ e gere o catálogo
+          </p>
+        </div>
+      </section>
+
+      <section class="vitrola" aria-labelledby="titulo-vitrola">
+        <h2 id="titulo-vitrola" class="sr-only">Vitrola</h2>
+
+        <div class="movel">
+          <div class="prato-area">
+            <div class="prato" id="prato">
+              <div class="disco" id="disco">
+                <div class="disco-sulcos" aria-hidden="true"></div>
+                <div class="disco-brilho" aria-hidden="true"></div>
+                <div class="selo" id="selo">
+                  <div class="selo-arte" id="selo-arte" aria-hidden="true"></div>
+                  <span class="selo-titulo" id="selo-titulo">VessL</span>
+                  <span class="selo-artista" id="selo-artista">escolha um disco</span>
+                  <span class="selo-furo" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="braco" id="braco" aria-hidden="true">
+              <span class="braco-base"></span>
+              <span class="braco-haste"></span>
+              <span class="braco-cabecote"></span>
+            </div>
+          </div>
+
+          <div class="painel">
+            <div class="agora-tocando">
+              <p class="faixa-titulo" id="faixa-titulo">nada tocando</p>
+              <p class="faixa-artista" id="faixa-artista">escolha um disco na estante</p>
+              <p class="tempo">
+                <span id="tempo-atual">0:00</span>
+                <span aria-hidden="true">/</span>
+                <span id="tempo-total">0:00</span>
+              </p>
+            </div>
+
+            <div class="controles">
+              <button class="botao" id="botao-anterior" type="button">anterior</button>
+              <button class="botao botao-play" id="botao-play" type="button">play</button>
+              <button class="botao" id="botao-proxima" type="button">próxima</button>
+            </div>
+
+            <label class="controle-volume">
+              <span>volume</span>
+              <input id="volume" type="range" min="0" max="100" value="80">
+            </label>
+
+            <label class="chave-chiado">
+              <input id="chiado" type="checkbox">
+              <span>chiado</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>100% local, sem nuvem, sem assinatura, sem algoritmo</p>
+    </footer>
+  </div>
+
+  <template id="modelo-disco">
+    <button class="lp" type="button">
+      <span class="lp-vinil" aria-hidden="true"></span>
+      <img class="lp-capa" alt="">
+      <span class="lp-info">
+        <span class="lp-titulo"></span>
+        <span class="lp-artista"></span>
+      </span>
+    </button>
+  </template>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="js/biblioteca.js" defer></script>
+  <script src="js/estante.js" defer></script>
+  <script src="js/vitrola.js" defer></script>
+  <script src="js/som.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
