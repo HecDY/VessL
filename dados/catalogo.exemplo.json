@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "mare-baixa",
+    "titulo": "Maré Baixa",
+    "artista": "Lina Prado",
+    "album": "Maré Baixa",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 214,
+    "cor": "#315C5B",
+    "cor2": "#142726"
+  },
+  {
+    "id": "cafe-das-cinco",
+    "titulo": "Café das Cinco",
+    "artista": "Os Andarilhos",
+    "album": "Café das Cinco",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 187,
+    "cor": "#8A5A2B",
+    "cor2": "#2E1D10"
+  },
+  {
+    "id": "estrada-de-terra",
+    "titulo": "Estrada de Terra",
+    "artista": "Trio Serrana",
+    "album": "Estrada de Terra",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 243,
+    "cor": "#7A3B2E",
+    "cor2": "#2A140F"
+  },
+  {
+    "id": "lua-de-papel",
+    "titulo": "Lua de Papel",
+    "artista": "Nina Valente",
+    "album": "Lua de Papel",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 201,
+    "cor": "#4B4E7A",
+    "cor2": "#191A2E"
+  },
+  {
+    "id": "domingo-sem-pressa",
+    "titulo": "Domingo Sem Pressa",
+    "artista": "Bento e as Horas",
+    "album": "Domingo Sem Pressa",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 226,
+    "cor": "#6B7A3A",
+    "cor2": "#232A12"
+  },
+  {
+    "id": "ultimo-trem",
+    "titulo": "Último Trem",
+    "artista": "Clara Ferraz",
+    "album": "Último Trem",
+    "arquivo": null,
+    "capa": null,
+    "duracao": 198,
+    "cor": "#8C3A4B",
+    "cor2": "#2E1219"
+  }
+]
