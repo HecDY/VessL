@@ -94,6 +94,29 @@ Como ele entende:
 | Arquivo com capa embutida | A capa real entra na estante e no selo |
 | Arquivo sem capa | Capa de reserva colorida com a inicial |
 
+## Atalhos de teclado
+
+Pra quem gosta de comandar a vitrola sem tirar a mão do teclado, igual DJ de terminal.
+
+| Tecla | O que faz |
+| --- | --- |
+| `Espaço` | Play e pause, com aceleração e desaceleração do disco |
+| `←` | Disco anterior |
+| `→` | Próximo disco |
+| `↑` | Volume sobe de 5 em 5 |
+| `↓` | Volume desce de 5 em 5 |
+| `M` | Mudo, e apertando de novo volta o volume de antes |
+| `C` | Liga e desliga o chiado de agulha |
+| `1` a `9` | Escolhe o disco pela posição na estante, com voo até o prato |
+
+Detalhes de comportamento:
+
+- Segurar o espaço não vira metralhadora de play e pause. Um aperto, uma ação.
+- Segurar as setas de volume pode, aí ele vai subindo ou descendo continuamente.
+- Os números chamam o disco pela ordem da estante: `1` é o primeiro LP, `2` é o segundo, e assim por diante.
+- Atalho com `Ctrl`, `Alt` ou tecla do sistema continua sendo do navegador e do sistema operacional. O VessL não sequestra combinação de ninguém.
+- Se um dia tiver campo de busca e tu estiver digitando nele, os atalhos não disparam no meio da palavra. Prioridades.
+
 ## Como funciona por dentro
 
 ```text
