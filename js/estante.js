@@ -14,24 +14,40 @@
       .join("")
       .toUpperCase();
 
-    const svg = [
-      [STRIPPED 64 bytes],
-      "<defs>",
-      '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">',
-      '<stop offset="0" stop-color="' + cor + '"/>',
-      '<stop offset="1" stop-color="' + cor2 + '"/>',
-      "</linearGradient>",
-      "</defs>",
-      '<rect width="600" height="600" fill="url(#g)"/>',
-      '<circle cx="435" cy="150" r="195" fill="rgba(237,230,214,0.14)"/>',
-      '<circle cx="435" cy="150" r="120" fill="none" stroke="rgba(237,230,214,0.35)" stroke-width="3"/>',
-      '<rect x="26" y="26" width="548" height="548" fill="none" stroke="rgba(237,230,214,0.28)" stroke-width="2"/>',
-      '<text x="48" y="515" font-family="Georgia, serif" font-size="148" fill="#EDE6D6">' + iniciais + "</text>",
-      '<rect x="52" y="542" width="120" height="6" fill="#C5A059"/>',
-      "</svg>",
-    ].join("");
+    const tela = document.createElement("canvas");
+    tela.width = 600;
+    tela.height = 600;
+    const ctx = tela.getContext("2d");
 
-    return "data:image/svg+xml;charset=UTF-8,[STRIPPED] + encodeURIComponent(svg);
+    const degrade = ctx.createLinearGradient(0, 0, 600, 600);
+    degrade.addColorStop(0, cor);
+    degrade.addColorStop(1, cor2);
+    ctx.fillStyle = degrade;
+    ctx.fillRect(0, 0, 600, 600);
+
+    ctx.beginPath();
+    ctx.arc(435, 150, 195, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(237,230,214,0.14)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(435, 150, 120, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(237,230,214,0.35)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(237,230,214,0.28)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(26, 26, 548, 548);
+
+    ctx.fillStyle = "#EDE6D6";
+    ctx.font = "148px Georgia, serif";
+    ctx.fillText(iniciais, 48, 515);
+
+    ctx.fillStyle = "#C5A059";
+    ctx.fillRect(52, 542, 120, 6);
+
+    return tela.toDataURL("image/jpeg", 0.85);
   }
 
   function marcarSelecionado(id) {
