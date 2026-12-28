@@ -29,7 +29,11 @@
 
   async function carregar() {
     try {
-      return { discos: await buscar("dados/catalogo.json"), exemplo: false };
+      const discos = await buscar("dados/catalogo.json");
+      if (discos.length) {
+        return { discos, exemplo: false };
+      }
+      throw new Error("catálogo vazio");
     } catch (erro) {
       return { discos: await buscar("dados/catalogo.exemplo.json"), exemplo: true };
     }

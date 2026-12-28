@@ -40,3 +40,17 @@ A paleta foi pensada para recriar o clima acolhedor de uma sala de audição à 
 | Âmbar válvula | #E07A2E | Luzes e indicadores, inspirado no brilho de amplificadores valvulados, em status ligado, rotação e controles ativos |
 | Papel creme | #EDE6D6 | Textos principais, títulos das músicas, nomes dos artistas e rótulos centrais dos vinis |
 | Sépia suave | #8C8275 | Textos secundários, tempo das faixas, legendas e elementos em repouso |
+
+
+## Como colocar música
+
+Tem dois jeitos de tacar música no VessL:
+
+1. Soltar o arquivo em cima da página. Toca na hora, mas vive só naquela sessão.
+2. Jogar o arquivo na pasta `acervo/` e gerar o catálogo. Esse é o jeito permanente, a coleção de verdade.
+
+    cp ~/Downloads/natal.mp3 ~/VessL/acervo/
+    cd ~/VessL
+    python3 ferramentas/gerar-catalogo.py
+
+Depois é só atualizar a página que o disco aparece na estante.

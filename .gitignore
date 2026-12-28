@@ -1,6 +1,6 @@
 # biblioteca pessoal, nunca sobe pro repo
-musicas/*
-!musicas/.gitkeep
+acervo/*
+!acervo/.gitkeep
 
 *.mp3
 *.flac
