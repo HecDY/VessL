@@ -67,7 +67,7 @@
 
     const promessa = audio.play();
     if (promessa) {
-      promessa.catch(() => {});
+      promessa.catch((erro) => console.error("[VessL] play recusado:", erro));
     }
   }
 
@@ -88,11 +88,15 @@
       return;
     }
 
-    const segura = Math.min(1, Math.max(0.05, taxa || 0.05));
+    const segura = Math.min(1, Math.max(0.25, taxa || 0.25));
     audio.preservesPitch = false;
     audio.mozPreservesPitch = false;
     audio.webkitPreservesPitch = false;
-    audio.playbackRate = segura;
+    try {
+      audio.playbackRate = segura;
+    } catch (erro) {
+      console.warn("[VessL] taxa não aceita:", segura, erro);
+    }
   }
 
   function tempoAtual() {
