@@ -149,7 +149,7 @@
 }
 
 .controle-volume input[type="range"] {
-  --volume: 80%;
+  --volume: 0.8;
   flex: 1;
   min-width: 0;
   height: 28px;
@@ -164,8 +164,8 @@
   height: 6px;
   background: linear-gradient(
     90deg,
-    var(--ambar) 0 var(--volume),
-    rgba(237, 230, 214, 0.16) var(--volume)
+    var(--ambar) 0 calc(12px + (100% - 24px) * var(--volume)),
+    rgba(237, 230, 214, 0.16) calc(12px + (100% - 24px) * var(--volume))
   );
   border: 1px solid rgba(0, 0, 0, 0.55);
   border-radius: 999px;
