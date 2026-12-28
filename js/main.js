@@ -286,4 +286,121 @@
   }
 
   iniciar();
+  let volumeAntesMudo = null;
+
+  function ajustarVolume(delta) {
+    const volumeEl = document.querySelector("#volume");
+    if (!volumeEl) {
+      return;
+    }
+    const atual = Number(volumeEl.value);
+    volumeEl.value = String(Math.min(100, Math.max(0, atual + delta)));
+    volumeEl.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function alternarMudo() {
+    const volumeEl = document.querySelector("#volume");
+    if (!volumeEl) {
+      return;
+    }
+    const atual = Number(volumeEl.value);
+    if (atual > 0) {
+      volumeAntesMudo = atual;
+      volumeEl.value = "0";
+    } else {
+      volumeEl.value = String(volumeAntesMudo || 80);
+    }
+    volumeEl.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function atalhosTeclado(evento) {
+    if (evento.metaKey || evento.ctrlKey || evento.altKey) {
+      return;
+    }
+
+    const alvo = evento.target;
+    const digitando =
+      alvo &&
+      (alvo.isContentEditable ||
+        alvo.tagName === "TEXTAREA" ||
+        alvo.tagName === "SELECT" ||
+        (alvo.tagName === "INPUT" && !["range", "checkbox"].includes(alvo.type)));
+
+    if (digitando) {
+      return;
+    }
+
+    const tecla = evento.key;
+
+    if (tecla === " " || tecla === "Spacebar") {
+      evento.preventDefault();
+      if (!evento.repeat) {
+        const botaoPlay = document.querySelector("#botao-play");
+        if (botaoPlay) {
+          botaoPlay.click();
+        }
+      }
+      return;
+    }
+
+    if (tecla === "ArrowRight") {
+      evento.preventDefault();
+      botaoProxima.click();
+      return;
+    }
+
+    if (tecla === "ArrowLeft") {
+      evento.preventDefault();
+      botaoAnterior.click();
+      return;
+    }
+
+    if (tecla === "ArrowUp") {
+      evento.preventDefault();
+      ajustarVolume(5);
+      return;
+    }
+
+    if (tecla === "ArrowDown") {
+      evento.preventDefault();
+      ajustarVolume(-5);
+      return;
+    }
+
+    if (/^[1-9]$/.test(tecla) && !evento.repeat) {
+      const indice = Number(tecla) - 1;
+      if (discos[indice]) {
+        evento.preventDefault();
+        escolher(indice, true, document.querySelectorAll(".lp")[indice]);
+      }
+      return;
+    }
+
+    const letra = tecla.toLowerCase();
+
+    if (letra === "c" && !evento.repeat) {
+      const chiadoEl = document.querySelector("#chiado");
+      if (chiadoEl) {
+        evento.preventDefault();
+        chiadoEl.checked = !chiadoEl.checked;
+        chiadoEl.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      return;
+    }
+
+    if (letra === "m" && !evento.repeat) {
+      evento.preventDefault();
+      alternarMudo();
+    }
+  }
+
+  document.addEventListener("keydown", atalhosTeclado);
+
+  const botaoPlayEl = document.querySelector("#botao-play");
+  if (botaoPlayEl) {
+    botaoPlayEl.title = "play/pause (espaço)";
+  }
+  botaoAnterior.title = "disco anterior (seta esquerda)";
+  botaoProxima.title = "próximo disco (seta direita)";
+
 })();
