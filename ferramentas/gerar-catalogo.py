@@ -24,6 +24,12 @@ CORES = [
     ("#4B4E7A", "#191A2E"),
     ("#6B7A3A", "#232A12"),
     ("#8C3A4B", "#2E1219"),
+    ("#2E5A7A", "#10222E"),
+    ("#7A5A8C", "#241A2E"),
+    ("#3A7A5C", "#122A20"),
+    ("#A66A2E", "#2E1E0E"),
+    ("#5A3A6B", "#1D1226"),
+    ("#74624A", "#241D14"),
 ]
 
 def slug(texto):
@@ -138,8 +144,11 @@ def extrair_capa(arquivo, disco_id):
 
     return None
 
-def cores_para(chave):
-    indice = int(hashlib.sha1(chave.encode("utf-8")).hexdigest()[:8], 16) % len(CORES)
+def cores_para(chave, usadas):
+    indice = int(hashlib.sha256(chave.encode("utf-8")).hexdigest(), 16) % len(CORES)
+    while CORES[indice] in usadas and len(usadas) < len(CORES):
+        indice = (indice + 1) % len(CORES)
+    usadas.add(CORES[indice])
     return CORES[indice]
 
 def main():
@@ -158,6 +167,7 @@ def main():
 
     discos = []
     ids_usados = set()
+    cores_usadas = set()
 
     for arquivo in arquivos:
         relativo = arquivo.relative_to(RAIZ).as_posix()
@@ -172,7 +182,7 @@ def main():
             contador += 1
         ids_usados.add(disco_id)
 
-        cor, cor2 = cores_para(relativo)
+        cor, cor2 = cores_para(relativo, cores_usadas)
         capa = extrair_capa(arquivo, disco_id)
 
         discos.append(
