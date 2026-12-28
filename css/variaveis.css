@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+
+  /* paleta do conceito */
+  --carvao: #141210;
+  --nogueira: #231C16;
+  --dourado: #C5A059;
+  --ambar: #E07A2E;
+  --papel: #EDE6D6;
+  --sepia: #8C8275;
+
+  /* tons derivados */
+  --carvao-claro: #1D1915;
+  --fundo-luz: #2B2118;
+  --fundo-sombra: #0D0B09;
+  --nogueira-clara: #2E251C;
+  --nogueira-escura: #191310;
+  --preto-vinil: #0A0908;
+  --vinil-brilho: #2A2521;
+  --papel-suave: rgba(237, 230, 214, 0.72);
+  --linha: rgba(197, 160, 89, 0.18);
+  --linha-forte: rgba(197, 160, 89, 0.42);
+  --ambar-suave: rgba(224, 122, 46, 0.16);
+  --ambar-brilho: rgba(224, 122, 46, 0.45);
+
+  /* tipografia, tudo local, sem fonte externa */
+  --fonte-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-numero: ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* medidas e movimento */
+  --largura-max: 1440px;
+  --raio-pequeno: 6px;
+  --raio-medio: 12px;
+  --raio-grande: 20px;
+  --sombra-movel: 0 24px 60px rgba(0, 0, 0, 0.5);
+  --sombra-capa: 0 14px 30px rgba(0, 0, 0, 0.45);
+  --transicao-rapida: 180ms ease;
+  --transicao: 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
