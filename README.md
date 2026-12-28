@@ -244,7 +244,6 @@ Projeto pessoal, em construção, um passo de cada vez.
 - [x] Chiado de agulha opcional
 - [x] Acervo local varrido automaticamente
 - [x] Capa embutida e capa de reserva sem repetir cor
-- [ ] Cache do catálogo para coleções com centenas de músicas
 - [ ] Busca e filtro na estante
 - [x] Animação do disco saindo da capa até o prato
 - [x] Atalhos de teclado
