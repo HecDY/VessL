@@ -1,5 +1,218 @@
+<div align="center">
+
+```text
+╔══════════════════════════════════════════════╗
+║                                              ║
+║        V   E   S   S   L                     ║
+║        ─────────────────                     ║
+║        vitrola local                         ║
+║                                              ║
+║             ◉  ─────────╮                    ║
+║          ╭─────────╮    │                    ║
+║         ╱  ╭─────╮  ╲   │                    ║
+║        │  │  ◉   │  │  ╱                     ║
+║         ╲  ╰─────╯  ╱                        ║
+║          ╰─────────╯                         ║
+║                                              ║
+╚══════════════════════════════════════════════╝
+```
+
 # VessL
 
-vitrola no navegador para sua biblioteca local: jogue os áudios na pasta e ouça como vinil, sem nuvem, sem assinatura e sem algoritmo.
+**Uma vitrola local para a sua própria coleção de música.**
 
-> em construção
+Sem nuvem. Sem assinatura. Sem algoritmo decidindo o que você ouve.  
+Você joga os arquivos numa pasta, abre o navegador e a estante está pronta.
+
+![status](https://img.shields.io/badge/status-em%20constru%C3%A7%C3%A3o-C5A059?style=flat-square&labelColor=141210)
+![local first](https://img.shields.io/badge/local--first-sem%20nuvem-E07A2E?style=flat-square&labelColor=141210)
+![python](https://img.shields.io/badge/python-3-EDE6D6?style=flat-square&labelColor=141210)
+![web](https://img.shields.io/badge/html%20%2B%20css%20%2B%20js-sem%20framework-8C8275?style=flat-square&labelColor=141210)
+
+</div>
+
+---
+
+## O que é
+
+**VessL** vem de *vessel*, recipiente. O vinil é o recipiente físico da música, e o navegador vira a casa local dela.
+
+A ideia é simples: sua coleção mora no seu computador, numa pasta chamada `acervo/`. O VessL varre essa pasta, monta uma estante de LPs e coloca uma vitrola do lado. Você escolhe o disco, o prato gira, o braço acompanha a faixa e o som acelera e desacelera junto com a rotação, igual máquina de verdade.
+
+Nada sai da sua máquina. Nada precisa de conta. Nada fica carregando de servidor dos outros.
+
+## O que já funciona
+
+- **Estante de LPs**: passar o mouse na capa faz o vinil deslizar pra fora.
+- **Vitrola animada**: prato girando, selo central com capa, título e artista.
+- **Braço que acompanha a faixa**: começa na borda e caminha pro centro conforme a música toca.
+- **Play e pause mecânicos**: o disco acelera e desacelera gradualmente, e o som vai junto.
+- **Chiado opcional**: hiss baixinho e estalinhos aleatórios de agulha nos sulcos, numa chavinha física.
+- **Volume de verdade**: o preenchimento acompanha o botão, sem dessincronizar.
+- **Acervo automático**: jogou o arquivo em `acervo/`, atualizou a página, apareceu na estante.
+- **Arrastar e soltar**: dá pra arrastar um áudio pra página e ouvir na hora.
+- **Capa embutida**: se o arquivo tiver arte dentro dele, ela é extraída e usada na estante e no selo.
+- **Capa de reserva**: sem arte embutida, cada disco ganha uma capa própria, com cor que não repete enquanto tiver cor sobrando.
+- **Luz de status e favicon**: porque detalhe pequeno também é acabamento.
+
+## Como rodar
+
+Você precisa de **Python 3** e um navegador. Para ler título, artista, duração e capa embutida dos arquivos, o VessL usa `ffprobe` e `ffmpeg` se eles estiverem instalados. Sem eles, ele se vira com o nome do arquivo.
+
+```bash
+git clone git@github.com:HecDY/VessL.git
+cd VessL
+python3 ferramentas/servidor.py
+```
+
+Depois abre no navegador:
+
+```text
+http://localhost:8000
+```
+
+Para parar o servidor, `Ctrl+C` no terminal.
+
+## Como adicionar música
+
+Joga os arquivos dentro da pasta `acervo/` e atualiza a página. Só isso.
+
+```bash
+cp ~/Downloads/minha-musica.mp3 acervo/
+```
+
+Formatos aceitos:
+
+```text
+mp3  wav  ogg  oga  flac  m4a  aac  opus
+```
+
+### Nomes e organização
+
+Não precisa ser tudo minúsculo. Aceita espaço, acento, maiúscula e subpasta. Organiza do jeito que fizer sentido pra você:
+
+```text
+acervo/
+  Natal.mp3
+  Clara Ferraz - Último Trem.mp3
+  Trio Serrana/
+    Estrada de Terra/
+      01 - Poeira.mp3
+      02 - Rio Abaixo.mp3
+```
+
+Como ele entende:
+
+| Situação | O que aparece |
+| --- | --- |
+| Arquivo com tags de título, artista e álbum | As tags mandam |
+| `Artista - Título.mp3` | Artista e título separados pelo nome |
+| `Artista/Álbum/01 - Título.mp3` | Artista e álbum vêm das pastas |
+| `Natal.mp3` | Título “Natal”, artista desconhecido |
+| Arquivo com capa embutida | A capa real entra na estante e no selo |
+| Arquivo sem capa | Capa de reserva colorida com a inicial |
+
+## Como funciona por dentro
+
+```text
+acervo/                  suas músicas, do seu jeito
+   │
+   ▼
+ferramentas/servidor.py  serve a página e varre o acervo ao abrir
+   │
+   ▼
+dados/catalogo.json      catálogo gerado na hora
+   │
+   ▼
+index.html + css/ + js/  estante, vitrola, som e chiado
+```
+
+O servidor é um Pythonzinho local, sem dependência externa. Toda vez que a página pede o catálogo, ele roda o gerador de novo, então música nova aparece sem passo manual.
+
+Se quiser gerar o catálogo na mão, também dá:
+
+```bash
+python3 ferramentas/gerar-catalogo.py
+```
+
+## Estrutura do projeto
+
+```text
+VessL/
+  index.html              a sala: estante e vitrola
+  css/
+    variaveis.css         paleta e medidas
+    base.css              fundo, tipografia e clima do ambiente
+    estante.css           prateleira e capas de LP
+    vitrola.css           prato, disco, selo e braço
+    controles.css         botões, volume, chavinhas e luz
+  js/
+    biblioteca.js         lê o catálogo
+    estante.js            monta os discos e as capas de reserva
+    vitrola.js            prato, braço, tempo e estado
+    som.js                áudio, volume e chiado
+    main.js               amarra tudo
+  ferramentas/
+    servidor.py           servidor local que varre o acervo
+    gerar-catalogo.py     transforma a pasta acervo/ em catálogo
+  dados/
+    catalogo.json         gerado, não vai pro Git
+  acervo/                 suas músicas, não vão pro Git
+  capas/                  capas extraídas, não vão pro Git
+  docs/
+    conceito.md           a ideia original do projeto
+```
+
+## Privacidade
+
+Sua música é sua. Por isso o `.gitignore` mantém fora do Git:
+
+- tudo que está em `acervo/`
+- as capas extraídas em `capas/`
+- o catálogo gerado em `dados/catalogo.json`
+
+O repositório guarda só o código da vitrola, nunca a coleção.
+
+## Paleta
+
+| Cor | Uso |
+| --- | --- |
+| `#141210` | fundo da sala, carvão profundo |
+| `#231C16` | madeira escura dos móveis |
+| `#C5A059` | dourado envelhecido dos metais |
+| `#E07A2E` | âmbar de válvula das luzinhas |
+| `#EDE6D6` | papel creme do texto principal |
+| `#8C8275` | sépia suave do texto secundário |
+
+## Estado do projeto
+
+Projeto pessoal, em construção, um passo de cada vez.
+
+- [x] Estante de LPs com vinil deslizando no hover
+- [x] Vitrola girando com selo dinâmico
+- [x] Braço acompanhando a faixa
+- [x] Áudio real com aceleração e desaceleração
+- [x] Chiado de agulha opcional
+- [x] Acervo local varrido automaticamente
+- [x] Capa embutida e capa de reserva sem repetir cor
+- [ ] Cache do catálogo para coleções com centenas de músicas
+- [ ] Busca e filtro na estante
+- [ ] Animação do disco saindo da capa até o prato
+- [ ] Atalhos de teclado
+- [ ] Arrastar a agulha para buscar um ponto da faixa
+
+## Filosofia
+
+Streaming é prateleira dos outros. O VessL é a sua.
+
+Aqui quem organiza é você, quem escolhe é você, e a música mora onde sempre deveria ter morado: na sua casa, no seu disco, na sua pasta.
+
+---
+
+<div align="center">
+
+Feito à mão, localmente, por **HecDY**.
+
+*Joga no acervo. Atualiza a página. Abaixa a agulha.*
+
+</div>

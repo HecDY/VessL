@@ -43,6 +43,15 @@ def arrumar(texto):
         limpo = limpo[:1].upper() + limpo[1:]
     return limpo
 
+def limpar_titulo(texto):
+    if not texto:
+        return texto
+    limpo = arrumar(texto)
+    if " - " not in limpo and limpo.count("-") >= 2:
+        limpo = arrumar(limpo.replace("-", " "))
+    return limpo
+
+
 def titulo_e_artista_do_nome(arquivo):
     base = arrumar(arquivo.stem)
     if " - " in base:
