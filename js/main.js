@@ -16,6 +16,9 @@
   let discos = [];
   let indiceAtual = -1;
   let usandoExemplo = false;
+  let vooAtual = null;
+  let elementoVoo = null;
+  let tokenEscolha = 0;
 
   function atualizarContador() {
     if (!discos.length) {
@@ -28,13 +31,118 @@
   }
 
   function montar() {
-    VessL.estante.montar(discos, (disco, indice) => escolher(indice, true));
+    VessL.estante.montar(discos, (disco, indice, elemento) => escolher(indice, true, elemento));
     atualizarContador();
     botaoAnterior.disabled = !discos.length;
     botaoProxima.disabled = !discos.length;
   }
 
-  function escolher(indice, tocar) {
+  function cancelarVoo() {
+    if (vooAtual) {
+      const animacao = vooAtual;
+      vooAtual = null;
+      animacao.cancel();
+    }
+    document.querySelectorAll(".disco-voador").forEach((el) => el.remove());
+    if (elementoVoo) {
+      elementoVoo.classList.remove("lancando");
+      elementoVoo = null;
+    }
+  }
+
+  function animarDiscoAtePrato(disco, elementoOrigem, aoChegar) {
+    const alvoEl = document.querySelector("#disco");
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!elementoOrigem || !alvoEl || reduzMovimento) {
+      aoChegar();
+      return;
+    }
+
+    const origemEl =
+      elementoOrigem.querySelector(".lp-vinil") ||
+      elementoOrigem.querySelector(".lp-capa") ||
+      elementoOrigem;
+    const origem = origemEl.getBoundingClientRect();
+    const alvo = alvoEl.getBoundingClientRect();
+
+    if (!origem.width || !alvo.width) {
+      aoChegar();
+      return;
+    }
+
+    const clone = document.createElement("div");
+    clone.className = "disco-voador";
+    clone.setAttribute("aria-hidden", "true");
+    clone.style.width = origem.width + "px";
+    clone.style.height = origem.height + "px";
+    clone.style.left = origem.left + "px";
+    clone.style.top = origem.top + "px";
+
+    const selo = document.createElement("span");
+    selo.className = "disco-voador-selo";
+    const capa = disco.capa || (VessL.estante.capaDeMentira ? VessL.estante.capaDeMentira(disco) : "");
+    if (capa) {
+      selo.style.backgroundImage = `url("${encodeURI(capa)}")`;
+    }
+    clone.appendChild(selo);
+    document.body.appendChild(clone);
+
+    elementoVoo = elementoOrigem;
+    elementoOrigem.classList.add("lancando");
+
+    const dx = alvo.left + alvo.width / 2 - (origem.left + origem.width / 2);
+    const dy = alvo.top + alvo.height / 2 - (origem.top + origem.height / 2);
+    const escala = alvo.width / origem.width;
+    const saidaX = origem.width * 0.34;
+    const saidaY = -origem.height * 0.06;
+
+    const animacao = clone.animate(
+      [
+        { transform: "translate(0, 0) rotate(0deg) scale(1)", opacity: 1, offset: 0 },
+        {
+          transform: `translate(${saidaX}px, ${saidaY}px) rotate(110deg) scale(1.03)`,
+          opacity: 1,
+          offset: 0.3,
+        },
+        {
+          transform: `translate(${dx}px, ${dy - 24}px) rotate(430deg) scale(${escala})`,
+          opacity: 1,
+          offset: 0.82,
+        },
+        {
+          transform: `translate(${dx}px, ${dy}px) rotate(540deg) scale(${escala})`,
+          opacity: 0,
+          offset: 1,
+        },
+      ],
+      { duration: 780, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", fill: "forwards" },
+    );
+
+    vooAtual = animacao;
+
+    animacao.onfinish = () => {
+      clone.remove();
+      elementoOrigem.classList.remove("lancando");
+      if (elementoVoo === elementoOrigem) {
+        elementoVoo = null;
+      }
+      if (vooAtual === animacao) {
+        vooAtual = null;
+      }
+      aoChegar();
+    };
+
+    animacao.oncancel = () => {
+      clone.remove();
+      elementoOrigem.classList.remove("lancando");
+      if (elementoVoo === elementoOrigem) {
+        elementoVoo = null;
+      }
+    };
+  }
+
+  function escolher(indice, tocar, elementoOrigem) {
     if (!discos.length) {
       return;
     }
@@ -42,7 +150,29 @@
     indiceAtual = (indice + discos.length) % discos.length;
     const disco = discos[indiceAtual];
     VessL.estante.marcarSelecionado(disco.id);
-    VessL.vitrola.colocar(disco, { tocar: Boolean(tocar) });
+
+    const token = ++tokenEscolha;
+    cancelarVoo();
+
+    const colocar = () => {
+      if (token !== tokenEscolha) {
+        return;
+      }
+      VessL.vitrola.colocar(disco, {
+        tocar: Boolean(tocar),
+        semPouso: Boolean(elementoOrigem),
+        atrasoTocar: elementoOrigem ? 140 : 620,
+      });
+    };
+
+    if (elementoOrigem) {
+      if (VessL.vitrola.pausar) {
+        VessL.vitrola.pausar();
+      }
+      animarDiscoAtePrato(disco, elementoOrigem, colocar);
+    } else {
+      colocar();
+    }
   }
 
   function tituloDoArquivo(nome) {

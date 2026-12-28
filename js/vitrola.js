@@ -129,7 +129,7 @@
     atualizarBotao();
     notificar();
 
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!(opcoes && opcoes.semPouso) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       discoEl.animate(
         [
           { transform: "translateY(-18px) scale(0.96)", opacity: 0.35 },
@@ -140,7 +140,7 @@
     }
 
     if (opcoes && opcoes.tocar) {
-      trocaTimer = setTimeout(() => tocar(), 620);
+      trocaTimer = setTimeout(() => tocar(), opcoes.atrasoTocar ?? 620);
     }
   }
 

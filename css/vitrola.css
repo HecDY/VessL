@@ -376,3 +376,44 @@
     animation: none;
   }
 }
+
+
+.disco-voador {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  border: 1px solid rgba(237, 230, 214, 0.12);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 30%, rgba(0, 0, 0, 0.35) 31%, transparent 32%),
+    repeating-radial-gradient(circle, #171412 0 2px, var(--preto-vinil) 2px 4px);
+  box-shadow:
+    inset 0 1px 3px rgba(237, 230, 214, 0.14),
+    inset 0 -14px 28px rgba(0, 0, 0, 0.7),
+    0 24px 44px rgba(0, 0, 0, 0.55);
+  will-change: transform, opacity;
+}
+
+.disco-voador-selo {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background-color: var(--dourado);
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    inset 0 0 0 1px rgba(20, 18, 16, 0.35),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.disco-voador::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.2%;
+  aspect-ratio: 1;
+  background: var(--papel);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}

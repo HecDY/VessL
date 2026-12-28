@@ -92,7 +92,7 @@
 
       lp.addEventListener("click", () => {
         marcarSelecionado(disco.id);
-        aoEscolher(disco, indice);
+        aoEscolher(disco, indice, lp);
       });
 
       prateleira.appendChild(fragmento);

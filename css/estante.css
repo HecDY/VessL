@@ -229,3 +229,8 @@
     transform: translateX(12%);
   }
 }
+
+
+.lp.lancando .lp-vinil {
+  opacity: 0;
+}

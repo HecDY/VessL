@@ -26,6 +26,7 @@ Nada sai da sua máquina. Nada precisa de conta. Nada fica carregando de servido
 
 - **Estante de LPs**: passar o mouse na capa faz o vinil deslizar pra fora.
 - **Vitrola animada**: prato girando, selo central com capa, título e artista.
+- **Disco voador**: ao clicar num LP, o vinil sai de trás da capa, viaja girando e pousa no prato.
 - **Braço que acompanha a faixa**: começa na borda e caminha pro centro conforme a música toca.
 - **Play e pause mecânicos**: o disco acelera e desacelera gradualmente, e o som vai junto.
 - **Chiado opcional**: hiss baixinho e estalinhos aleatórios de agulha nos sulcos, numa chavinha física.
@@ -222,7 +223,7 @@ Projeto pessoal, em construção, um passo de cada vez.
 - [x] Capa embutida e capa de reserva sem repetir cor
 - [ ] Cache do catálogo para coleções com centenas de músicas
 - [ ] Busca e filtro na estante
-- [ ] Animação do disco saindo da capa até o prato
+- [x] Animação do disco saindo da capa até o prato
 - [ ] Atalhos de teclado
 - [ ] Arrastar a agulha para buscar um ponto da faixa
 
