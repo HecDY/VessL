@@ -165,6 +165,50 @@ O repositório guarda só o código da vitrola, nunca a coleção.
 | `#EDE6D6` | papel creme do texto principal |
 | `#8C8275` | sépia suave do texto secundário |
 
+## Diário de bordo: perrengues oficiais
+
+Todo projeto tem commit. Este aqui também tem lore.
+
+| Perrengue | Causa real | Moral da história |
+| --- | --- | --- |
+| A música nova não aparecia na estante | A página lia o catálogo antigo, não a pasta direto | Nasceu o servidor que varre o acervo ao abrir |
+| As três primeiras capas ficaram da mesma cor | O sorteio por hash caiu no mesmo índice da paleta nas três | Probabilidade baixa não é probabilidade zero |
+| O botão funcionava, mas o console tava vermelho | O JS procurava `#luz` e o HTML chamava `luz-status` | Um id errado derruba a função no meio |
+| O título entrou como `Relicario-de-geada` | Nome e tag em formato slug, com acento removido na mão | O sistema limpa hífen, mas não adivinha o á |
+| O terminal ficou preso no `>` | Sobrou algum caractere da colagem | Ctrl+C cancela a linha, não desfaz commit |
+| O preenchimento do volume não acompanhava o botão | Visual e valor estavam dessincronizados | Botão físico também precisa de feedback |
+| Medo do chiado virar fritura | Hiss baixinho com estalos aleatórios | Aprovado: bem vinil, sem melhorias |
+| A capa real nunca aparecia | Nenhuma das três primeiras músicas tinha capa embutida | A capa de reserva virou identidade da estante |
+
+## Parece bug, mas é feature
+
+- **A música começa grave e vai afinando**: ao dar play, o prato ganha velocidade aos poucos e o áudio acompanha. Ao pausar, acontece o contrário, o som desce como disco perdendo força. Não é desafinação, é física de mentirinha com `playbackRate` e preservação de tom desligada.
+- **O disco para antes de virar entidade demoníaca**: navegador não gosta de taxa de reprodução zero, então existe uma taxa mínima segura. O efeito continua convincente sem invocar nada.
+- **O chiado estala do nada**: é aleatório de propósito, igual agulha encontrando poeira. Se um dia parecer fritura, desliga a chavinha e finge que é CD.
+- **A capa é só uma letra**: não é imagem quebrada. É a capa de reserva de quem não trouxe arte embutida.
+- **O título perdeu o acento**: se o arquivo e a tag não têm acento, o VessL não inventa português. Ele limpa o slug, mas milagre ortográfico fica pra próxima versão.
+- **A luzinha acende e o console fica zero**: vermelho no console não combina com a paleta da sala. Aqui, erro não é decoração.
+
+## FAQ que ninguém pediu
+
+**Funciona na minha máquina?**  
+Sim. Neste projeto, isso não é desculpa, é o produto.
+
+**Cadê minhas músicas no 【entity-GitHub¦canonical_name=GitHub】?**  
+No seu computador, onde elas devem estar. O repositório guarda a vitrola, não a coleção.
+
+**Posso jogar dez mil músicas no acervo?**  
+Pode, mas a abertura da página vai pedir cache, busca e talvez um café. Hoje ele varre o acervo ao abrir, então coleção gigante merece otimização antes do despejo.
+
+**Precisa renomear tudo pra minúsculo e sem acento?**  
+Não. Aceita espaço, acento, maiúscula e subpasta. Nome bonito na pasta vira nome bonito na estante.
+
+**É `acervo` ou `acervos`?**  
+`acervo`, no singular. Se a música sumiu, confere isso antes de culpar o JavaScript.
+
+**O Ctrl+C desfaz o commit?**  
+Não. Ele só cancela o comando pendurado e salva sua dignidade no terminal.
+
 ## Estado do projeto
 
 Projeto pessoal, em construção, um passo de cada vez.
