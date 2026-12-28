@@ -1,38 +1,72 @@
 (function () {
   const VessL = window.VessL;
+  const contador = document.querySelector("#contador-discos");
+  const botaoAnterior = document.querySelector("#botao-anterior");
+  const botaoProxima = document.querySelector("#botao-proxima");
 
-  function mostrarEscolha(disco) {
-    console.log("disco escolhido:", disco);
-    document.getElementById("faixa-titulo").textContent = disco.titulo;
-    document.getElementById("faixa-artista").textContent = disco.artista;
-    document.getElementById("selo-titulo").textContent = disco.titulo;
-    document.getElementById("selo-artista").textContent = disco.artista;
+  let discos = [];
+  let indiceAtual = -1;
+
+  function escolher(indice, tocar) {
+    if (!discos.length) {
+      return;
+    }
+
+    indiceAtual = ((indice % discos.length) + discos.length) % discos.length;
+    const disco = discos[indiceAtual];
+
+    VessL.estante.marcarSelecionado(disco.id);
+    VessL.vitrola.colocar(disco, { tocar: tocar !== false });
   }
+
+  botaoAnterior.addEventListener("click", () => {
+    escolher(indiceAtual < 0 ? 0 : indiceAtual - 1, true);
+  });
+
+  botaoProxima.addEventListener("click", () => {
+    escolher(indiceAtual < 0 ? 0 : indiceAtual + 1, true);
+  });
+
+  VessL.vitrola.definirCallbacks({
+    aoPedirPlaySemDisco: () => escolher(0, true),
+    aoMudarEstado: (tocando, disco) => {
+      if (disco) {
+        VessL.estante.marcarTocando(disco.id, tocando);
+      }
+    },
+    aoTerminar: () => {
+      if (indiceAtual < discos.length - 1) {
+        escolher(indiceAtual + 1, true);
+      } else {
+        VessL.vitrola.desligar();
+      }
+    },
+  });
 
   async function iniciar() {
     try {
-      const { discos, exemplo } = await VessL.biblioteca.carregar();
-      VessL.estante.montar(discos, mostrarEscolha);
+      const resultado = await VessL.biblioteca.carregar();
+      discos = resultado.discos;
 
-      if (exemplo && discos.length) {
-        document.getElementById("contador-discos").textContent += " de exemplo";
+      if (!discos.length) {
+        contador.textContent = "nenhum disco ainda";
+      } else if (discos.length === 1) {
+        contador.textContent = resultado.exemplo ? "1 disco de exemplo" : "1 disco";
+      } else {
+        contador.textContent =
+          discos.length + (resultado.exemplo ? " discos de exemplo" : " discos");
       }
+
+      botaoAnterior.disabled = !discos.length;
+      botaoProxima.disabled = !discos.length;
+
+      VessL.estante.montar(discos, (disco, indice) => escolher(indice, true));
     } catch (erro) {
       console.error(erro);
-      document.getElementById("contador-discos").textContent = "sem catálogo";
-      const prateleira = document.getElementById("prateleira");
-      prateleira.innerHTML = "";
-      const aviso = document.createElement("p");
-      aviso.className = "estante-vazia";
-      aviso.textContent =
-        "não consegui ler o catálogo. confere se tu abriu pelo servidor local";
-      prateleira.appendChild(aviso);
+      contador.textContent = "não consegui ler o catálogo";
+      VessL.estante.montar([], () => {});
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciar);
-  } else {
-    iniciar();
-  }
+  iniciar();
 })();
